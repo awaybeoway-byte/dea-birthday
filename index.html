@@ -1,314 +1,275 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#100d18">
-  <meta name="description" content="A little birthday surprise made with warmth for Dea.">
-  <title>Happy Birthday, Dea! ✨</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      color-scheme: dark;
-      --bg: #100d18;
-      --panel: rgba(255,255,255,.055);
-      --gold: #e9ca7b;
-      --gold-soft: #f6e7b7;
-      --rose: #eaa0bd;
-      --ink: #17111c;
-      --text: #faf6f0;
-      --muted: #c5bdc9;
-      --line: rgba(233,202,123,.25);
-      --serif: "Playfair Display", Georgia, serif;
-      --sans: "DM Sans", system-ui, sans-serif;
-      --script: "Caveat", cursive;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0; min-height: 100vh; overflow-x: hidden;
-      color: var(--text); font-family: var(--sans); line-height: 1.65;
-      background:
-        radial-gradient(ellipse at 12% 8%, rgba(233,202,123,.13), transparent 32rem),
-        radial-gradient(ellipse at 90% 22%, rgba(234,160,189,.13), transparent 34rem),
-        radial-gradient(ellipse at 48% 95%, rgba(139,104,180,.12), transparent 36rem),
-        var(--bg);
-    }
-    button { font: inherit; }
-    button:focus-visible, .photo:focus-visible { outline: 2px solid var(--gold-soft); outline-offset: 4px; }
-    #confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 20; }
-    .stars { position: fixed; inset: 0; pointer-events: none; opacity: .38; z-index: -1;
-      background-image: radial-gradient(#fff 0.7px, transparent .8px);
-      background-size: 47px 47px; mask-image: linear-gradient(to bottom, black, transparent 85%); }
-    .intro {
-      position: fixed; inset: 0; z-index: 50; display: grid; place-items: center;
-      padding: 24px; text-align: center;
-      background: radial-gradient(circle at 50% 42%, #292039 0, #100d18 58%, #09070e 100%);
-      transition: opacity .8s ease, visibility .8s ease;
-    }
-    .intro.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; }
-    .intro-inner { width: min(100%, 620px); animation: rise .9s both; }
-    .eyebrow { color: var(--gold); text-transform: uppercase; letter-spacing: .24em; font-size: .72rem; font-weight: 700; }
-    .intro h1 { font: 600 clamp(2.5rem, 8vw, 4.7rem)/1.08 var(--serif); margin: 16px 0 12px; }
-    .intro p { color: var(--muted); margin: 0 auto 30px; max-width: 420px; }
-    .gold-button {
-      border: 0; border-radius: 999px; padding: 14px 27px; cursor: pointer;
-      color: #21190c; font-weight: 700; letter-spacing: .02em;
-      background: linear-gradient(135deg, #d9b65e, #fff0b8 48%, #bd963e);
-      box-shadow: 0 12px 35px rgba(233,202,123,.24); transition: transform .2s, box-shadow .2s;
-    }
-    .gold-button:hover { transform: translateY(-3px); box-shadow: 0 16px 42px rgba(233,202,123,.34); }
-    main { width: min(100% - 36px, 960px); margin: auto; padding: 52px 0 80px; opacity: 0; transform: translateY(15px); transition: opacity .9s, transform .9s; }
-    main.visible { opacity: 1; transform: none; }
-    section { margin: 0 0 76px; }
-    .hero { text-align: center; padding: 35px 10px 18px; }
-    .date-pill { display: inline-block; border: 1px solid var(--line); border-radius: 999px; padding: 5px 15px; color: var(--gold); background: rgba(233,202,123,.07); font-size: .74rem; letter-spacing: .16em; text-transform: uppercase; }
-    .hero h2 { font: 700 clamp(2.7rem, 8vw, 5.3rem)/1.08 var(--serif); margin: 21px 0 14px; background: linear-gradient(120deg,#fff9e9 8%,var(--gold) 58%,#eaa0bd 100%); color: transparent; background-clip: text; -webkit-background-clip: text; }
-    .hero p { max-width: 560px; margin: auto; color: var(--muted); font-size: 1.02rem; }
-    .ornament { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 25px auto 0; color: var(--gold); font-size: .8rem; }
-    .ornament::before,.ornament::after { content:""; width: 55px; height: 1px; background: var(--line); }
-    .message-card,.cake-card,.secret-card {
-      position: relative; overflow: hidden; max-width: 700px; margin: auto; padding: 38px 28px;
-      text-align: center; border: 1px solid var(--line); border-radius: 26px;
-      background: linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.025));
-      box-shadow: 0 22px 65px rgba(0,0,0,.24); backdrop-filter: blur(14px);
-    }
-    .message-card::before { content:"✦"; position:absolute; top:12px; right:19px; color:rgba(233,202,123,.5); font-size:1.3rem; }
-    .message { font: italic 500 clamp(1.35rem,4vw,1.9rem)/1.55 var(--serif); margin: 0 0 17px; }
-    .signature { color: var(--gold); font-size: .8rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
-    .music-player { display:flex; align-items:center; gap:15px; width:min(100%,500px); margin:auto; padding:14px 17px; border:1px solid var(--line); border-radius:18px; background:rgba(255,255,255,.045); }
-    .play-button { width:46px; height:46px; flex:0 0 46px; border:0; border-radius:50%; cursor:pointer; color:var(--ink); background:linear-gradient(135deg,var(--gold-soft),#bd963e); font-size:1rem; }
-    .track { min-width:0; flex:1; text-align:left; }
-    .track-label { color:var(--gold); font-size:.65rem; letter-spacing:.17em; text-transform:uppercase; font-weight:700; }
-    .track-title { font-weight:600; font-size:.9rem; }
-    .track-status { color:var(--muted); font-size:.75rem; }
-    .section-heading { text-align:center; margin-bottom:27px; }
-    .section-heading h3 { margin:0 0 5px; color:var(--gold); font:600 clamp(1.8rem,5vw,2.5rem) var(--serif); }
-    .section-heading p { margin:0; color:var(--muted); font-size:.9rem; }
-    .gallery { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:20px; padding:8px 5px; }
-    .photo { border:0; padding:10px 10px 14px; border-radius:5px; background:#fbf8f2; color:#302821; cursor:pointer; box-shadow:0 15px 35px rgba(0,0,0,.34); transition:transform .25s,box-shadow .25s; }
-    .photo:nth-child(1){transform:rotate(-2deg)} .photo:nth-child(2){transform:rotate(2deg)} .photo:nth-child(3){transform:rotate(-1.5deg)} .photo:nth-child(4){transform:rotate(2.5deg)}
-    .photo:hover { transform:translateY(-7px) rotate(0) scale(1.025); box-shadow:0 20px 40px rgba(233,202,123,.18); }
-    .photo img { display:block; width:100%; aspect-ratio:3/4; object-fit:cover; border-radius:2px; background:linear-gradient(135deg,#e7dce0,#c8b9ad); color:#574a43; }
-    .photo span { display:block; padding-top:9px; font:600 1.25rem var(--script); }
-    .cake-card { max-width:570px; padding:34px 20px 30px; }
-    .cake { display:inline-flex; flex-direction:column; align-items:center; cursor:pointer; user-select:none; margin:24px 0 8px; }
-    .candles { display:flex; gap:21px; margin-bottom:-3px; z-index:1; }
-    .candle { position:relative; width:10px; height:37px; border-radius:3px; background:repeating-linear-gradient(45deg,#eaa0bd 0 5px,#fff 5px 10px); }
-    .flame { position:absolute; top:-18px; left:50%; width:12px; height:18px; transform:translateX(-50%); border-radius:55% 55% 50% 50%; background:radial-gradient(circle at 50% 70%,#fff8bf,#ffc342 58%,#f07830); box-shadow:0 0 14px #ffc342,0 0 27px rgba(240,120,48,.5); animation:flicker .17s infinite alternate; }
-    .flame.out { opacity:0; transform:translateX(-50%) scale(.2); animation:none; }
-    @keyframes flicker { to { transform:translateX(-50%) scale(1.08) rotate(4deg); } }
-    .cake-top { width:150px;height:34px;background:#f8dce8;border-radius:12px 12px 4px 4px;border-bottom:6px solid #d9789f; }
-    .cake-body { width:174px;height:56px;background:linear-gradient(#754653,#482632);border-radius:4px 4px 12px 12px;border-bottom:6px solid var(--gold); }
-    .plate { width:210px;height:10px;border-radius:50%;background:#e7e1e4;box-shadow:0 6px 17px #0008; }
-    .wish { min-height:28px; color:var(--gold); font-weight:600; margin:13px 0 0; }
-    .subtle-button { margin-top:8px; padding:7px 15px; border:1px solid var(--line); border-radius:999px; background:transparent; color:var(--muted); cursor:pointer; font-size:.8rem; }
-    .secret-card { max-width:620px; padding:32px 25px; }
-    .secret-card p { color:var(--muted); margin:8px 0 18px; }
-    .secret-note { display:none; padding-top:18px; color:var(--text); font:italic 500 1.2rem/1.7 var(--serif); }
-    .secret-note.show { display:block; animation:rise .6s both; }
-    @keyframes rise { from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none} }
-    footer { border-top:1px solid rgba(255,255,255,.08); padding:24px 10px 0; text-align:center; color:var(--muted); font-size:.78rem; }
-    .floating-music { position:fixed; right:18px; bottom:18px; z-index:15; width:49px;height:49px;border:1px solid var(--line);border-radius:50%;background:rgba(25,19,32,.88);color:var(--gold);font-size:1.1rem;cursor:pointer;backdrop-filter:blur(10px);box-shadow:0 8px 25px #0006; }
-    .lightbox { position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;flex-direction:column;gap:12px;padding:22px;background:rgba(5,4,8,.94);cursor:zoom-out; }
-    .lightbox.open { display:flex; }
-    .lightbox img { max-width:min(92vw,560px);max-height:75vh;object-fit:contain;border:6px solid #fbf8f2;border-radius:7px;box-shadow:0 20px 60px #0009; }
-    .lightbox p { margin:0;color:var(--gold);font:600 1.6rem var(--script); }
-    .close-hint { color:#bdb5c0;font-size:.7rem; }
-    @media(max-width:700px){ main{padding-top:30px}.gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.photo:nth-child(3){transform:rotate(-2deg)}.photo:nth-child(4){transform:rotate(2deg)} section{margin-bottom:60px}.message-card{padding:32px 20px} }
-    @media(max-width:380px){.gallery{gap:12px}.photo{padding:7px 7px 11px}.photo span{font-size:1.1rem}}
-    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
-  </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#1a0d2e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Dea's Birthday Adventure</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Quicksand:wght@500;600;700&family=VT323&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
-  <div class="stars" aria-hidden="true"></div>
-  <canvas id="confetti" aria-hidden="true"></canvas>
+  <!-- Global background stars & particle canvas -->
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
 
-  <div class="intro" id="intro">
-    <div class="intro-inner">
-      <div class="eyebrow">23 Desember 2026 · A little something for you</div>
-      <h1>Special Gift<br>for Dea</h1>
-      <p>Ada kejutan kecil yang sudah disiapkan khusus buat kamu.</p>
-      <button class="gold-button" id="openBtn">Open Your Surprise <span aria-hidden="true">✦</span></button>
+  <!-- Background Audio (single instance) -->
+  <audio id="bg-music" src="assets/lagu.mp3" preload="auto" loop></audio>
+
+  <!-- SCREEN 1: OPENING CINEMATIC -->
+  <section id="intro-screen" class="screen intro-screen active" aria-label="Opening Screen">
+    <div class="pixel-stars-bg" aria-hidden="true"></div>
+    <div class="floating-hearts-layer" id="intro-hearts" aria-hidden="true"></div>
+    <div class="intro-content">
+      <p id="intro-eyebrow" class="eyebrow">A SPECIAL ADVENTURE IS WAITING…</p>
+      <div class="intro-title-wrap">
+        <div class="pixel-crown" aria-hidden="true"></div>
+        <h1 class="game-title">DEA’S BIRTHDAY<br /><span>ADVENTURE</span></h1>
+      </div>
+      <p class="intro-subtitle">A little world made just for you.</p>
+      <button id="start-btn" class="pixel-btn start-btn" type="button">
+        <span class="btn-sparkle">★</span> PRESS START <span class="btn-sparkle">★</span>
+      </button>
+      <p class="intro-hint">🔊 Tap Start to play with music</p>
+    </div>
+  </section>
+
+  <!-- PERSISTENT RETRO HUD (shown after Start) -->
+  <header id="game-hud" class="game-hud hidden" aria-label="Game Status">
+    <div class="hud-left">
+      <div class="hud-pill progress-pill" title="Surprises Found">
+        <span class="hud-icon">?</span>
+        <span id="progress-text">0/6</span>
+      </div>
+      <div class="hud-pill coin-pill" title="Coins Collected">
+        <span class="coin-dot"></span>
+        <span id="coin-text">0</span>
+      </div>
+    </div>
+
+    <div class="hud-center">
+      <button id="nav-world" class="hud-tab active" type="button">WORLD</button>
+      <button id="nav-gallery" class="hud-tab" type="button">PHOTOS</button>
+      <button id="nav-final" class="hud-tab" type="button">FINAL</button>
+    </div>
+
+    <div class="hud-right">
+      <div class="music-player" aria-label="Music Player">
+        <div id="visualizer" class="visualizer" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </div>
+        <button id="music-toggle" class="icon-btn" type="button" aria-label="Play or Pause Music">❚❚</button>
+        <button id="mute-toggle" class="icon-btn" type="button" aria-label="Mute or Unmute Music">🔊</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- SCREEN 2: INTERACTIVE PIXEL GAME WORLD -->
+  <main id="world-screen" class="screen world-screen hidden" aria-label="Interactive Pixel World">
+    <div class="world-viewport" id="world-viewport">
+      <div class="world-track" id="world-track">
+        <!-- Sky decorations -->
+        <div class="cloud c1" aria-hidden="true"></div>
+        <div class="cloud c2" aria-hidden="true"></div>
+        <div class="cloud c3" aria-hidden="true"></div>
+        <div class="cloud c4" aria-hidden="true"></div>
+        <div class="cloud c5" aria-hidden="true"></div>
+
+        <!-- Pastel bunting -->
+        <div class="bunting" aria-hidden="true"></div>
+
+        <!-- Background pastel hills -->
+        <div class="hill h1" aria-hidden="true"></div>
+        <div class="hill h2" aria-hidden="true"></div>
+        <div class="hill h3" aria-hidden="true"></div>
+        <div class="hill h4" aria-hidden="true"></div>
+
+        <!-- Signpost -->
+        <div class="pixel-sign" style="left: 90px;">
+          <span>DEA'S<br />WORLD</span>
+        </div>
+
+        <!-- Question Blocks (6 surprises) -->
+        <button class="q-block" data-id="0" style="left: 240px; bottom: 215px;" type="button" aria-label="Surprise Block 1">?</button>
+        <button class="q-block" data-id="1" style="left: 440px; bottom: 255px;" type="button" aria-label="Surprise Block 2">?</button>
+        <button class="q-block" data-id="2" style="left: 650px; bottom: 215px;" type="button" aria-label="Surprise Block 3">?</button>
+        <button class="q-block" data-id="3" style="left: 860px; bottom: 255px;" type="button" aria-label="Surprise Block 4">?</button>
+        <button class="q-block" data-id="4" style="left: 1080px; bottom: 215px;" type="button" aria-label="Surprise Block 5">?</button>
+        <button class="q-block" data-id="5" style="left: 1290px; bottom: 245px;" type="button" aria-label="Surprise Block 6">?</button>
+
+        <!-- Collectible Golden Coins -->
+        <button class="coin" style="left: 170px; bottom: 155px;" type="button" aria-label="Coin"></button>
+        <button class="coin" style="left: 340px; bottom: 205px;" type="button" aria-label="Coin"></button>
+        <button class="coin" style="left: 545px; bottom: 195px;" type="button" aria-label="Coin"></button>
+        <button class="coin" style="left: 755px; bottom: 235px;" type="button" aria-label="Coin"></button>
+        <button class="coin" style="left: 970px; bottom: 190px;" type="button" aria-label="Coin"></button>
+        <button class="coin" style="left: 1185px; bottom: 235px;" type="button" aria-label="Coin"></button>
+        <button class="coin" style="left: 1400px; bottom: 175px;" type="button" aria-label="Coin"></button>
+
+        <!-- Collectible Pixel Hearts -->
+        <button class="world-heart" style="left: 300px; bottom: 280px;" type="button" aria-label="Heart">♥</button>
+        <button class="world-heart" style="left: 710px; bottom: 295px;" type="button" aria-label="Heart">♥</button>
+        <button class="world-heart" style="left: 1140px; bottom: 295px;" type="button" aria-label="Heart">♥</button>
+
+        <!-- Platforms -->
+        <div class="platform" style="left: 410px; bottom: 155px; width: 110px;"></div>
+        <div class="platform" style="left: 830px; bottom: 155px; width: 110px;"></div>
+        <div class="platform" style="left: 1255px; bottom: 155px; width: 120px;"></div>
+
+        <!-- Photo Portal -->
+        <button id="photo-portal" class="portal photo-portal" style="left: 1490px; bottom: 86px;" type="button" aria-label="Enter Photo Portal">
+          <span class="portal-label">PHOTO<br />PORTAL</span>
+          <span class="portal-ring"></span>
+        </button>
+
+        <!-- Final Birthday Portal -->
+        <button id="final-portal" class="portal final-portal locked" style="left: 1650px; bottom: 86px;" type="button" aria-label="Final Birthday Portal">
+          <span class="portal-label" id="final-portal-label">LOCKED<br />0/6</span>
+          <span class="portal-ring"></span>
+        </button>
+
+        <!-- Original Pixel Hero Character (Cute Pastel Bunny Adventurer) -->
+        <div id="player" class="player" aria-hidden="true">
+          <div class="bunny-ear left"></div>
+          <div class="bunny-ear right"></div>
+          <div class="bunny-head">
+            <span class="eye l"></span>
+            <span class="eye r"></span>
+            <span class="blush l"></span>
+            <span class="blush r"></span>
+          </div>
+          <div class="bunny-body">
+            <span class="scarf"></span>
+          </div>
+          <div class="bunny-feet">
+            <span class="foot l"></span>
+            <span class="foot r"></span>
+          </div>
+        </div>
+
+        <!-- Ground -->
+        <div class="ground" aria-hidden="true"></div>
+      </div>
+    </div>
+
+    <!-- Subtle World Tip -->
+    <div class="world-tip" id="world-tip">
+      Tap <b>?</b> blocks, coins &amp; hearts — or move with arrows!
+    </div>
+
+    <!-- Mobile Touch Controls -->
+    <div class="touch-controls" aria-label="Game Controls">
+      <div class="dpad">
+        <button id="btn-left" class="ctrl-btn" type="button" aria-label="Move Left">◀</button>
+        <button id="btn-right" class="ctrl-btn" type="button" aria-label="Move Right">▶</button>
+      </div>
+      <button id="btn-jump" class="ctrl-btn jump-btn" type="button" aria-label="Jump">JUMP</button>
+    </div>
+  </main>
+
+  <!-- SCREEN 3: PHOTO SURPRISE GALLERY -->
+  <section id="gallery-screen" class="screen gallery-screen hidden" aria-label="Photo Surprise Gallery">
+    <div class="section-header">
+      <p class="eyebrow">MEMORY PORTAL</p>
+      <h2 class="section-title">MOMENTS OF DEA</h2>
+      <p class="section-sub">Tap any Polaroid to zoom in</p>
+    </div>
+
+    <div class="carousel-stage">
+      <div class="carousel-3d" id="carousel-3d">
+        <figure class="polaroid-card" data-index="0">
+          <div class="polaroid-img-wrap">
+            <img src="assets/foto1.jpg" alt="Dea photo 1" loading="eager" />
+          </div>
+          <figcaption>✨ Pretty &amp; radiant</figcaption>
+        </figure>
+        <figure class="polaroid-card" data-index="1">
+          <div class="polaroid-img-wrap">
+            <img src="assets/foto2.jpg" alt="Dea photo 2" loading="eager" />
+          </div>
+          <figcaption>💜 Always unforgettable</figcaption>
+        </figure>
+        <figure class="polaroid-card" data-index="2">
+          <div class="polaroid-img-wrap">
+            <img src="assets/foto3.jpg" alt="Dea photo 3" loading="eager" />
+          </div>
+          <figcaption>🌸 Soft &amp; lovely</figcaption>
+        </figure>
+        <figure class="polaroid-card" data-index="3">
+          <div class="polaroid-img-wrap">
+            <img src="assets/foto4.jpg" alt="Dea photo 4" loading="eager" />
+          </div>
+          <figcaption>⭐ Main character energy</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="carousel-controls">
+      <button id="prev-photo" class="pixel-btn small-btn" type="button">◀ PREV</button>
+      <button id="next-photo" class="pixel-btn small-btn" type="button">NEXT ▶</button>
+    </div>
+
+    <div class="gallery-footer">
+      <button id="gallery-to-final" class="pixel-btn gold-btn" type="button">GO TO FINAL LEVEL ★</button>
+    </div>
+  </section>
+
+  <!-- SCREEN 4: BIRTHDAY FINAL LEVEL -->
+  <section id="final-screen" class="screen final-screen hidden" aria-label="Birthday Final Level">
+    <div class="final-content">
+      <p class="eyebrow">★ FINAL LEVEL UNLOCKED ★</p>
+      <h2 class="final-title">HAPPY BIRTHDAY,<br /><span>DEA!</span></h2>
+
+      <!-- Interactive Pixel Birthday Cake -->
+      <div class="cake-stage" id="cake-stage">
+        <div class="candles" id="candles">
+          <div class="candle"><span class="flame"></span><span class="smoke"></span></div>
+          <div class="candle"><span class="flame"></span><span class="smoke"></span></div>
+          <div class="candle"><span class="flame"></span><span class="smoke"></span></div>
+        </div>
+        <div class="cake-tier top"></div>
+        <div class="cake-icing"></div>
+        <div class="cake-tier bottom"></div>
+        <div class="cake-plate"></div>
+      </div>
+
+      <button id="wish-btn" class="pixel-btn wish-btn" type="button">✨ MAKE A WISH ✨</button>
+      <p id="wish-status" class="wish-status"></p>
+
+      <article class="message-card">
+        <p class="birthday-message">Hbd ya semoga panjang umur sehat selalu❤️‍🔥</p>
+        <p class="message-from">Dari: <span>Michael Yunior</span></p>
+      </article>
+
+      <div class="final-actions">
+        <button id="fireworks-btn" class="pixel-btn small-btn" type="button">🎆 FIREWORKS</button>
+        <button id="back-world-btn" class="pixel-btn small-btn" type="button">↺ PLAY AGAIN</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SURPRISE MESSAGE MODAL -->
+  <div id="surprise-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-box">
+      <div class="modal-badge">★ SURPRISE FOUND ★</div>
+      <h3 id="modal-title" class="modal-en">You make ordinary days feel special.</h3>
+      <p id="modal-body" class="modal-id">Hari-hari biasa jadi terasa lebih hangat karena ada kamu.</p>
+      <button id="modal-close" class="pixel-btn small-btn" type="button">CONTINUE ♥</button>
     </div>
   </div>
 
-  <!-- Masukkan lagu milikmu ke assets/lagu.mp3 -->
-  <audio id="music" src="assets/lagu.mp3" loop preload="none"></audio>
-
-  <main id="main">
-    <section class="hero">
-      <span class="date-pill">23 · 12 · 2026</span>
-      <h2>Happy Birthday,<br>Dea!</h2>
-      <p>Semoga hari ini dipenuhi senyum, tawa, dan hal-hal baik yang selalu kamu harapkan. May this new chapter be kind to you. ✨</p>
-      <div class="ornament" aria-hidden="true">with love</div>
-    </section>
-
-    <section>
-      <div class="message-card">
-        <p class="message">“Hbd ya semoga panjang umur sehat selalu ❤️‍🔥”</p>
-        <div class="signature">— Michael Yunior</div>
-      </div>
-    </section>
-
-    <section aria-label="Music player">
-      <div class="music-player">
-        <button class="play-button" id="playBtn" aria-label="Putar musik">▶</button>
-        <div class="track">
-          <div class="track-label">A little soundtrack</div>
-          <div class="track-title">A song for Dea</div>
-          <div class="track-status" id="musicStatus">Tekan play untuk memutar musik</div>
-        </div>
-      </div>
-    </section>
-
-    <section>
-      <div class="section-heading"><h3>Sweet Memories</h3><p>Little moments, lovely memories. Tap a photo to see it bigger.</p></div>
-      <div class="gallery">
-        <button class="photo" type="button" data-src="assets/foto1.jpg" data-caption="Always shining ✨"><img src="assets/foto1.jpg" alt="Foto kenangan pertama" loading="lazy"><span>Always shining ✨</span></button>
-        <button class="photo" type="button" data-src="assets/foto2.jpg" data-caption="Cozy & cute vibes"><img src="assets/foto2.jpg" alt="Foto kenangan kedua" loading="lazy"><span>Cozy &amp; cute vibes</span></button>
-        <button class="photo" type="button" data-src="assets/foto3.jpg" data-caption="Pretty as always"><img src="assets/foto3.jpg" alt="Foto kenangan ketiga" loading="lazy"><span>Pretty as always</span></button>
-        <button class="photo" type="button" data-src="assets/foto4.jpg" data-caption="Happy 23 Dec, Dea! ❤️‍🔥"><img src="assets/foto4.jpg" alt="Foto kenangan keempat" loading="lazy"><span>Happy 23 Dec, Dea! ❤️‍🔥</span></button>
-      </div>
-    </section>
-
-    <section>
-      <div class="cake-card">
-        <div class="section-heading"><h3>Make a Wish</h3><p>Pejamkan mata, buat satu harapan, lalu tiup lilinnya.</p></div>
-        <div class="cake" id="cake" role="button" tabindex="0" aria-label="Tiup lilin ulang tahun">
-          <div class="candles"><div class="candle"><span class="flame"></span></div><div class="candle"><span class="flame"></span></div><div class="candle"><span class="flame"></span></div></div>
-          <div class="cake-top"></div><div class="cake-body"></div><div class="plate"></div>
-        </div>
-        <div class="wish" id="wish" aria-live="polite"></div>
-        <button class="subtle-button" id="relight" hidden>Nyalakan lilin lagi 🔥</button>
-      </div>
-    </section>
-
-    <section>
-      <div class="section-heading"><h3>One More Little Surprise</h3><p>There's a tiny note waiting for you.</p></div>
-      <div class="secret-card">
-        <div class="eyebrow">A note just for you</div>
-        <p>Kalau sudah siap, buka pesan kecil ini.</p>
-        <button class="gold-button" id="revealBtn">Open the little note ✉</button>
-        <div class="secret-note" id="secretNote">Semoga di usia yang baru ini, hal-hal baik semakin dekat, langkahmu selalu dimudahkan, dan kamu punya banyak alasan untuk tersenyum. Jangan lupa bahagia, hari ini dan seterusnya. ❤️‍🔥<br><br>— Michael Yunior</div>
-      </div>
-    </section>
-
-    <footer>Made with warmth for Dea · From Michael Yunior</footer>
-  </main>
-
-  <button class="floating-music" id="floatingMusic" aria-label="Putar musik" title="Musik">♫</button>
-
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Foto kenangan">
-    <img id="lightboxImg" src="" alt="Foto kenangan ukuran besar">
-    <p id="lightboxCaption"></p>
-    <span class="close-hint">Tap anywhere or press Esc to close</span>
+  <!-- PHOTO LIGHTBOX -->
+  <div id="lightbox" class="modal hidden" role="dialog" aria-modal="true" aria-label="Zoomed Photo">
+    <div class="lightbox-box">
+      <img id="lightbox-img" src="" alt="Enlarged photo of Dea" />
+      <p id="lightbox-caption"></p>
+      <button id="lightbox-close" class="pixel-btn small-btn" type="button">CLOSE</button>
+    </div>
   </div>
 
-  <script>
-    const $ = (selector) => document.querySelector(selector);
-    const intro = $("#intro"), main = $("#main"), music = $("#music");
-    const playBtn = $("#playBtn"), floatingMusic = $("#floatingMusic"), musicStatus = $("#musicStatus");
-
-    function syncMusicUI() {
-      const playing = !music.paused;
-      playBtn.textContent = playing ? "Ⅱ" : "▶";
-      playBtn.setAttribute("aria-label", playing ? "Jeda musik" : "Putar musik");
-      floatingMusic.textContent = playing ? "Ⅱ" : "♫";
-      floatingMusic.setAttribute("aria-label", playing ? "Jeda musik" : "Putar musik");
-      musicStatus.textContent = playing ? "Sedang diputar · enjoy the moment" : "Musik dijeda";
-    }
-    async function toggleMusic(forcePlay = false) {
-      try {
-        if (forcePlay || music.paused) await music.play();
-        else music.pause();
-      } catch {
-        musicStatus.textContent = "File musik belum ada. Tambahkan assets/lagu.mp3";
-      }
-      syncMusicUI();
-    }
-    music.addEventListener("play", syncMusicUI);
-    music.addEventListener("pause", syncMusicUI);
-    music.addEventListener("error", () => { musicStatus.textContent = "File musik belum ada. Tambahkan assets/lagu.mp3"; });
-
-    $("#openBtn").addEventListener("click", () => {
-      intro.classList.add("is-hidden");
-      main.classList.add("visible");
-      launchConfetti(150);
-      toggleMusic(true);
-    });
-    playBtn.addEventListener("click", () => toggleMusic());
-    floatingMusic.addEventListener("click", () => toggleMusic());
-
-    // Gallery lightbox
-    const lightbox = $("#lightbox"), lightboxImg = $("#lightboxImg"), lightboxCaption = $("#lightboxCaption");
-    document.querySelectorAll(".photo").forEach(card => card.addEventListener("click", () => {
-      lightboxImg.src = card.dataset.src;
-      lightboxCaption.textContent = card.dataset.caption;
-      lightbox.classList.add("open");
-    }));
-    function closeLightbox() { lightbox.classList.remove("open"); lightboxImg.src = ""; }
-    lightbox.addEventListener("click", closeLightbox);
-    document.addEventListener("keydown", e => { if (e.key === "Escape") closeLightbox(); });
-
-    // Birthday candles
-    const cake = $("#cake"), flames = document.querySelectorAll(".flame"), wish = $("#wish"), relight = $("#relight");
-    let blown = false;
-    function blowCandles() {
-      if (blown) return;
-      blown = true;
-      flames.forEach(flame => flame.classList.add("out"));
-      wish.textContent = "Yeay! Semoga semua doa dan harapan Dea terkabul tahun ini ✨";
-      relight.hidden = false;
-      launchConfetti(115);
-    }
-    cake.addEventListener("click", blowCandles);
-    cake.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); blowCandles(); } });
-    relight.addEventListener("click", () => {
-      blown = false; flames.forEach(flame => flame.classList.remove("out"));
-      wish.textContent = ""; relight.hidden = true;
-    });
-
-    // Hidden note
-    $("#revealBtn").addEventListener("click", () => {
-      $("#secretNote").classList.toggle("show");
-      $("#revealBtn").textContent = $("#secretNote").classList.contains("show") ? "Close the note" : "Open the little note ✉";
-    });
-
-    // Lightweight confetti animation
-    const canvas = $("#confetti"), ctx = canvas.getContext("2d");
-    let pieces = [], animation = null;
-    function resizeCanvas() {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.floor(innerWidth * dpr); canvas.height = Math.floor(innerHeight * dpr);
-      canvas.style.width = innerWidth + "px"; canvas.style.height = innerHeight + "px";
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-    addEventListener("resize", resizeCanvas); resizeCanvas();
-    function launchConfetti(count = 100) {
-      const colors = ["#e9ca7b", "#eaa0bd", "#fff1b9", "#c8a9e8", "#ffffff"];
-      for (let i = 0; i < count; i++) pieces.push({
-        x: Math.random() * innerWidth, y: -15 - Math.random() * 100,
-        w: 4 + Math.random() * 6, h: 5 + Math.random() * 8,
-        vx: (Math.random() - .5) * 2.8, vy: 2 + Math.random() * 3.4,
-        rot: Math.random() * 6.28, spin: (Math.random() - .5) * .16,
-        color: colors[Math.floor(Math.random() * colors.length)]
-      });
-      if (!animation) drawConfetti();
-    }
-    function drawConfetti() {
-      ctx.clearRect(0, 0, innerWidth, innerHeight);
-      pieces.forEach(p => {
-        p.x += p.vx; p.y += p.vy; p.rot += p.spin;
-        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
-        ctx.fillStyle = p.color; ctx.fillRect(-p.w/2, -p.h/2, p.w, p.h); ctx.restore();
-      });
-      pieces = pieces.filter(p => p.y < innerHeight + 25);
-      if (pieces.length) animation = requestAnimationFrame(drawConfetti);
-      else { animation = null; ctx.clearRect(0, 0, innerWidth, innerHeight); }
-    }
-  </script>
+  <script src="js/script.js"></script>
 </body>
 </html>

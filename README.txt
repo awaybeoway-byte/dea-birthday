@@ -1,15 +1,31 @@
-DEa Birthday Website — quick setup
+DEA'S BIRTHDAY ADVENTURE — READY TO PUBLISH (GITHUB PAGES)
+==========================================================
 
-1. Extract this ZIP.
-2. Open the assets folder.
-3. Add your own four photos and name them exactly:
-   foto1.jpg, foto2.jpg, foto3.jpg, foto4.jpg
-4. Add the birthday song as:
-   lagu.mp3
-5. Open index.html in a browser to preview.
+Struktur folder:
+dea-birthday/
+├── index.html
+├── css/style.css
+├── js/script.js
+├── assets/
+│   ├── foto1.jpg
+│   ├── foto2.jpg
+│   ├── foto3.jpg
+│   ├── foto4.jpg
+│   └── lagu.mp3
+└── README.txt
 
-IMPORTANT:
-- The website is already functional, responsive, and ready for hosting.
-- Photos and music are not included because you have not supplied those files.
-- To share it as a public website, upload the extracted folder to a static host such as Netlify or GitHub Pages.
-- Keep the assets folder beside index.html so the paths work.
+Cara mengganti website lama di GitHub Pages:
+1. Ekstrak file ZIP ini di komputer kamu.
+2. Buka repository GitHub Pages milikmu.
+3. Hapus file website lama (atau timpa langsung jika namanya sama).
+4. Upload semua ISI di dalam folder `dea-birthday/` (yaitu: `index.html`, folder `css/`, folder `js/`, folder `assets/`, dan `README.txt`) ke root repository — pastikan bukan file ZIP-nya yang diupload.
+5. Buka tab Settings > Pages.
+6. Di bagian "Build and deployment":
+   - Source: Deploy from a branch
+   - Branch: main / (root)
+   - Klik Save.
+7. Tunggu 1–2 menit lalu buka link GitHub Pages kamu.
+
+Tips:
+- Musik otomatis mulai setelah tombol "PRESS START" diklik (sesuai aturan browser iPhone Safari / Chrome).
+- Semua foto dan lagu menggunakan aset asli dari ZIP lama dengan relative path.
