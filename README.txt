@@ -1,14 +1,15 @@
-DEA BIRTHDAY WEBSITE — READY TO PUBLISH
+DEa Birthday Website — quick setup
 
-This folder is arranged for static hosting:
-- index.html is at the root.
-- assets/foto1.jpg through foto4.jpg are the four supplied photos.
-- assets/lagu.mp3 is the supplied music file.
+1. Extract this ZIP.
+2. Open the assets folder.
+3. Add your own four photos and name them exactly:
+   foto1.jpg, foto2.jpg, foto3.jpg, foto4.jpg
+4. Add the birthday song as:
+   lagu.mp3
+5. Open index.html in a browser to preview.
 
-For GitHub Pages:
-1. Create/open your repository.
-2. Upload index.html and the entire assets folder (not the ZIP itself).
-3. Settings > Pages > Deploy from a branch > main > /(root) > Save.
-4. Wait for the published URL shown in the Pages section.
-
-For any static host that accepts ZIP uploads, upload this ZIP directly.
+IMPORTANT:
+- The website is already functional, responsive, and ready for hosting.
+- Photos and music are not included because you have not supplied those files.
+- To share it as a public website, upload the extracted folder to a static host such as Netlify or GitHub Pages.
+- Keep the assets folder beside index.html so the paths work.
